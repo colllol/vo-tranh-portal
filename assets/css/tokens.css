@@ -23,7 +23,7 @@
   --color-primary: #18181b;       /* nút chính, mark nhận diện */
   --color-primary-ink: #ffffff;   /* chữ trên nền primary (17.7:1) */
   --color-primary-hover: #2b2b31;
-  --color-accent: #2563eb;        /* link, focus, điểm nhấn (5.2:1 trên trắng) */
+  --color-accent: #1d4ed8;        /* link, focus, điểm nhấn (6.7:1 trên trắng) */
   --color-accent-ink: #ffffff;
   --color-accent-soft: color-mix(in srgb, var(--color-accent) 8%, #ffffff);
   --color-accent-line: color-mix(in srgb, var(--color-accent) 26%, #ffffff);
@@ -34,21 +34,104 @@
   --color-danger: #b42318;
   --color-focus: var(--color-accent);
 
-  /* ---------- 5 nhóm tiện ích (định danh nhóm) ----------
-     Bản thiết kế dùng MỘT màu nhấn duy nhất: nhóm được phân biệt bằng số thứ tự
-     + tên nhóm, không bằng 5 màu khác nhau (tránh lặp lại bảng màu gốc).
-     5 token giữ nguyên tên để builder có thể tách màu riêng cho từng nhóm sau này;
-     hiện tại cả 5 trỏ về --color-accent. Đo WCAG 2.1: accent trên trắng = 5.2:1. */
-  --zone-1: var(--color-accent);  /* 1 · Tiện ích số ưu tiên */
-  --zone-2: var(--color-accent);  /* 2 · Liên hệ Hỗ trợ */
-  --zone-3: var(--color-accent);  /* 3 · Hệ thống điều phối & Một cửa */
-  --zone-4: var(--color-accent);  /* 4 · Nội bộ & Tiện ích hỗ trợ khác */
-  --zone-5: var(--color-accent);  /* 5 · Thống kê - Báo cáo */
-  --zone-1-soft: var(--color-accent-soft);
-  --zone-2-soft: var(--color-accent-soft);
-  --zone-3-soft: var(--color-accent-soft);
-  --zone-4-soft: var(--color-accent-soft);
-  --zone-5-soft: var(--color-accent-soft);
+  /* ---------- 5 nhóm tiện ích (định danh nhóm, bản sắc v2) ----------------
+     v2: 5 cặp (ink · tint · edge) để 5 nhóm nhìn thấy rõ bằng MÀU, không chỉ
+     bằng số thứ tự. Giữ nguyên TÊN biến v1 (--zone-N, --zone-N-soft) nên mọi
+     rule hiện có tự đổi màu; chỉ thêm --zone-N-tint / --zone-N-edge.
+       ink  = nền số thứ tự, viền trái, viền plate, nền quicknav đang chọn
+       tint = nền dải tiêu đề nhóm, nền plate, nền thẻ khi hover
+       edge = viền/đường kẻ phụ (không bao giờ là màu của chữ)
+     Đo WCAG 2.1: chữ trắng trên ink ≥ 5.0:1; ink trên tint ≥ 4.6:1. */
+  --zone-1: #1d4ed8;              /* 1 · Tiện ích số ưu tiên      — xanh dương */
+  --zone-1-tint: #eef4ff;
+  --zone-1-edge: #c3d5fb;
+  --zone-1-soft: var(--zone-1-tint);
+
+  --zone-2: #15803d;              /* 2 · Liên hệ Hỗ trợ           — lục */
+  --zone-2-tint: #edf9f0;
+  --zone-2-edge: #b0ddc0;
+  --zone-2-soft: var(--zone-2-tint);
+
+  --zone-3: #b45309;              /* 3 · Điều phối & Một cửa      — hổ phách */
+  --zone-3-tint: #fef6e8;
+  --zone-3-edge: #f2d19a;
+  --zone-3-soft: var(--zone-3-tint);
+
+  --zone-4: #6d28d9;              /* 4 · Nội bộ & Tiện ích hỗ trợ — tím */
+  --zone-4-tint: #f3eeff;
+  --zone-4-edge: #cfbefa;
+  --zone-4-soft: var(--zone-4-tint);
+
+  --zone-5: #be123c;              /* 5 · Thống kê - Báo cáo       — hồng san hô */
+  --zone-5-tint: #fff0f3;
+  --zone-5-edge: #f7b9c9;
+  --zone-5-soft: var(--zone-5-tint);
+
+  /* Nhóm đang xét: mỗi .zone / .qn tự khai báo ở styles.css (PHẦN B v2).
+     Fallback trung tính để phần tử nằm ngoài .zone vẫn có màu hợp lệ. */
+  --ztint: var(--color-surface-2);
+  --zedge: var(--color-line);
+
+  /* ---------- Hero (dải đầu trang) ----------------------------------------
+     3 stop + 1 vệt sáng. Stop SÁNG nhất là #1d4ed8 → chữ trắng 6.70:1;
+     cộng vệt sáng 10% vẫn còn 5.45:1. */
+  --hero-stop-1: #172554;
+  --hero-stop-2: #1d4ed8;
+  --hero-stop-3: #5b21b6;
+  --hero-grad: linear-gradient(
+    112deg,
+    var(--hero-stop-1) 0%,
+    var(--hero-stop-2) 46%,
+    var(--hero-stop-3) 100%
+  );
+  --hero-streak: radial-gradient(
+    120% 150% at 88% 6%,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  --hero-ink: #ffffff;
+  --hero-ink-2: rgba(255, 255, 255, 0.88);   /* phụ: 7.25:1 trên chip */
+  --hero-ink-3: rgba(255, 255, 255, 0.9);    /* kicker: 5.72:1 trên stop 2 */
+  --hero-chip-bg: rgba(15, 23, 42, 0.26);    /* chip kính: chữ trắng 8.89:1 */
+  --hero-chip-bg-strong: rgba(15, 23, 42, 0.4);
+  --hero-chip-line: rgba(255, 255, 255, 0.28);
+  --hero-shadow: 0 10px 24px -12px rgba(23, 37, 84, 0.55);
+  --hero-bar-h: 4px;             /* dải màu trên footer */
+  --zone-bar-w: 4px;             /* vạch màu bên trái dải tiêu đề nhóm */
+
+  /* ---------- Bốn KIỂU nhãn (flag) ----------------------------------------
+     Thiết kế theo KIỂU, không theo chuỗi chữ — đổi nhãn chỉ sửa HTML:
+       neutral  → "chưa có trang", "chưa có nguồn công khai"  (thiếu, không lỗi)
+       info     → "tham khảo bản cũ", "liên kết mẫu"          (nguồn cũ)
+       warn     → "cần xác minh"                              (phải kiểm lại)
+       ok       → "mới"                                       (đã có thật)
+     Chữ trên pastel: 6.68 / 6.40 / 6.88 / 5.85. */
+  --flag-neutral-bg: #eff1f4;
+  --flag-neutral-ink: #4b5563;
+  --flag-neutral-line: #d5d9e0;
+
+  --flag-info-bg: #e7effe;
+  --flag-info-ink: #1a49c9;
+  --flag-info-line: #bcd0fe;
+
+  --flag-warn-bg: #fdf1dc;
+  --flag-warn-ink: #8a3c0c;
+  --flag-warn-line: #f2cf9c;
+
+  --flag-ok-bg: #e2f7ea;
+  --flag-ok-ink: #0b6b43;
+  --flag-ok-line: #a9e3c2;
+
+  /* ---------- Thẻ placeholder (chưa có trang) -----------------------------
+     Phân biệt bằng MÀU + KIỂU VIỀN (nét đứt màu ink của nhóm), không chỉ bằng
+     độ xám. Không đặt màu viền/nền ở đây: chúng phải đổi theo nhóm, mà custom
+     property lồng var(--zc) sẽ chốt giá trị ngay tại :root (--zc chưa có) →
+     "invalid at computed-value time". Rule dùng thẳng var(--zc)/var(--ztint). */
+  --card-ph-dash: 1.5px;
+
+  /* ---------- Thông báo (notice) ----------------------------------------- */
+  --notice-bg: #e7effe;          /* = flag-info-bg, giữ một nguồn */
+  --notice-line: #bcd0fe;
 
   /* ---------- Chữ ---------- */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",

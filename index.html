@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Cổng tiện ích hành chính công xã Vô Tranh · tỉnh Thái Nguyên</title>
-  <meta name="description" content="Cổng tiện ích số phục vụ công dân và cán bộ, công chức xã Vô Tranh, tỉnh Thái Nguyên. Bản demo giao diện — số liệu liên hệ là dữ liệu mẫu.">
+  <meta name="description" content="Cổng tiện ích số phục vụ công dân và cán bộ, công chức xã Vô Tranh, tỉnh Thái Nguyên. Bản demo giao diện — hotline và email lấy từ cổng thông tin điện tử xã.">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <!--
     BẢN DEMO GIAO DIỆN — xã Vô Tranh, tỉnh Thái Nguyên.
-    Mọi dữ liệu liên hệ (hotline, email, số nhà) là DỮ LIỆU MẪU, xem chú thích
-    [PLACEHOLDER] trong file. Các thẻ gắn class "card--placeholder" chưa có
-    trang đích thật: href="#" + aria-disabled="true".
+    Hotline và email lấy từ cổng thông tin điện tử xã; số nhà/đường chưa có
+    nguồn công khai nên chỉ hiển thị tới mức xã, xem chú thích [PLACEHOLDER]
+    trong file. Các thẻ gắn class "card--placeholder" chưa có trang đích thật:
+    href="#" + aria-disabled="true" + nhãn "cần xác minh".
     Không có network call: icon là sprite inline ngay dưới đây, JS/CSS cục bộ.
   -->
   <!-- Sprite SVG inline: công thức <use href="#id"> chạy được cả trên file:// -->
@@ -118,11 +119,7 @@
           <p class="head-meta-line">
             <span class="hotline">
               <svg class="icon" aria-hidden="true"><use href="#ic-tabler-phone-outline"></use></svg>
-              Hotline <span class="hotline-sample">0208 xxx xxx</span>
-            </span>
-            <span class="badge-sample" title="Số hotline thật chưa được cung cấp — đây là số mẫu">
-              <svg class="icon" aria-hidden="true"><use href="#ic-tabler-info-circle-outline"></use></svg>
-              dữ liệu mẫu
+              Hotline <a class="hotline-num" href="tel:0334929603">0334 929 603</a>
             </span>
           </p>
           <p class="head-meta-line">
@@ -136,7 +133,7 @@
 
       <div class="notice" role="note">
         <span class="notice-tag">Thông báo</span>
-        <p>Bản demo giao diện — tiện ích số phục vụ Công dân và cán bộ, công chức xã Vô Tranh. Hotline, địa chỉ và email là dữ liệu mẫu; các mục gắn nhãn “chưa có trang” sẽ được nối khi có hệ thống thật.</p>
+        <p>Bản demo giao diện — tiện ích số phục vụ Công dân và cán bộ, công chức xã Vô Tranh. Hotline <a href="tel:0334929603">0334 929 603</a> và email lấy từ cổng thông tin điện tử xã; địa chỉ chi tiết chưa có nguồn công khai. Các mục gắn nhãn “cần xác minh” sẽ được nối khi có hệ thống thật.</p>
       </div>
     </div>
   </header>
@@ -197,22 +194,22 @@
         <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=21.6833,105.7627" target="_blank" rel="noopener noreferrer" title="Bản đồ số Vô Tranh">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-map-outline"></use></svg></span>
           <span class="label">Bản đồ số Vô Tranh</span>
-          <span class="flag">vị trí tạm</span>
+          <span class="flag flag--neutral">vị trí tạm</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://colllol.github.io/votranh-tthc/app/#list" target="_blank" rel="noopener noreferrer" title="Tra cứu Thủ tục hành chính — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-doc-search"></use></svg></span>
           <span class="label">Tra cứu Thủ tục hành chính</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://colllol.github.io/votranh-tthc/app/#eform" target="_blank" rel="noopener noreferrer" title="Eform mẫu đơn điện tử — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-forms"></use></svg></span>
           <span class="label">Eform mẫu đơn điện tử</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cai-cach-thu-tuc-hanh-chinh/huong-dan-nop-ho-so-truc-tuyen-313190" target="_blank" rel="noopener noreferrer" title="Sổ tay Hướng dẫn Dịch vụ công — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-book-stack"></use></svg></span>
           <span class="label">Sổ tay Hướng dẫn Dịch vụ công</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
         <a class="card" href="https://dichvucong.gov.vn" target="_blank" rel="noopener noreferrer" title="Cổng Dịch vụ công Quốc gia (nộp hồ sơ trực tuyến)">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-world"></use></svg></span>
@@ -235,27 +232,27 @@
         <a class="card" href="#assistant" data-assistant-open title="Trợ lý ảo Vô Tranh — đang xây dựng">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-bot"></use></svg></span>
           <span class="label">Trợ lý ảo Vô Tranh</span>
-          <span class="flag">bản demo</span>
+          <span class="flag flag--info">bản demo</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cong-bo-cong-khai-to-chuc-can-bo" target="_blank" rel="noopener noreferrer" title="Danh sách CBCC Bộ phận Một cửa — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-users-outline"></use></svg></span>
           <span class="label">Danh sách CBCC Bộ phận Một cửa</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cong-bo-cong-khai-to-chuc-can-bo" target="_blank" rel="noopener noreferrer" title="Danh bạ Lãnh đạo xã và các ngành — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-address-book-outline"></use></svg></span>
           <span class="label">Danh bạ Lãnh đạo xã và các ngành</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://colllol.github.io/votranh-tthc/app/#directory" target="_blank" rel="noopener noreferrer" title="Chưa có danh bạ 30 xóm — nguồn cũ chỉ có 19 tổ dân phố đang cập nhật">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-community"></use></svg></span>
           <span class="label">Danh bạ Cán bộ 30 xóm</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-message-outline"></use></svg></span>
           <span class="label">Zalo Mini App HCC Vô Tranh</span>
-          <span class="flag">liên kết mẫu</span>
+          <span class="flag flag--warn">cần xác minh</span>
         </a>
       </div>
     </section>
@@ -275,10 +272,9 @@
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-workflow"></use></svg></span>
           <span class="label">Hệ thống điều phối giải quyết TTHC</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Cần xác minh địa chỉ website">
+        <a class="card" href="https://motcua.thainguyen.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa điện tử tỉnh Thái Nguyên">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-bank"></use></svg></span>
           <span class="label">Một cửa điện tử tỉnh Thái Nguyên</span>
-          <span class="flag">cần xác minh</span>
         </a>
         <a class="card" href="https://motcua.moha.gov.vn" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Nội vụ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-id-card"></use></svg></span>
@@ -372,89 +368,84 @@
         <span class="zone-total">23 tiện ích</span>
       </div>
       <div class="grid" id="grid-zone-4" data-max="10">
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+        <a class="card" href="http://baocao.thainguyen.gov.vn/" target="_blank" rel="noopener noreferrer" title="Trang báo cáo tỉnh — HTTPS lỗi chứng chỉ, dùng http">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-chart-bar-outline"></use></svg></span>
           <span class="label">Báo cáo hồ sơ Vô Tranh</span>
-          <span class="flag">liên kết mẫu</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+        <a class="card" href="https://qlvb.thainguyen.gov.vn/qlvbdh/main" target="_blank" rel="noopener noreferrer" title="Quản lý văn bản điện tử">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-file-outline"></use></svg></span>
           <span class="label">Quản lý văn bản điện tử</span>
-          <span class="flag">liên kết mẫu</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Cần xác minh địa chỉ website">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/" target="_blank" rel="noopener noreferrer" title="Cổng Thông tin điện tử xã Vô Tranh — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-home-outline"></use></svg></span>
           <span class="label">Cổng Thông tin điện tử xã Vô Tranh</span>
-          <span class="flag">cần xác minh</span>
-        </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
-          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-chart-line-outline"></use></svg></span>
-          <span class="label">Đánh giá KPI Thái Nguyên</span>
-          <span class="flag">liên kết mẫu</span>
-        </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
-          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-qr-scan"></use></svg></span>
-          <span class="label">Tạo mã QR</span>
-          <span class="flag">liên kết mẫu</span>
-        </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
-          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-dashboard"></use></svg></span>
-          <span class="label">Egov DSS Vô Tranh</span>
-          <span class="flag">liên kết mẫu</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
         <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-chart-line-outline"></use></svg></span>
+          <span class="label">Đánh giá KPI Thái Nguyên</span>
+          <span class="flag flag--warn">cần xác minh</span>
+        </a>
+        <a class="card" href="https://storage-vnportal.vnpt.vn/gov-tnn/10272/FileQuanTriTinTuc/M%C3%83%20QR%20TTHC%20X%C3%83%20V%C3%94%20TRANH%20T8.2026.pdf" target="_blank" rel="noopener noreferrer" title="Bộ mã QR TTHC xã Vô Tranh (bản T8.2026) — tệp PDF tạo sẵn">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-qr-scan"></use></svg></span>
+          <span class="label">Mã QR TTHC</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-dashboard"></use></svg></span>
+          <span class="label">Egov DSS Vô Tranh</span>
+          <span class="flag flag--warn">cần xác minh</span>
+        </a>
+        <a class="card" href="https://vneid.gov.vn/tich-hop-giay-to" target="_blank" rel="noopener noreferrer" title="Hướng dẫn tích hợp giấy tờ VNeID">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-id-card"></use></svg></span>
           <span class="label">Hướng dẫn tích hợp giấy tờ VNeID</span>
-          <span class="flag">chưa có trang</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+        <a class="card" href="https://khodulieu.thainguyen.gov.vn/" target="_blank" rel="noopener noreferrer" title="Kho dữ liệu Thái Nguyên">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-database-outline"></use></svg></span>
           <span class="label">Kho dữ liệu Thái Nguyên</span>
-          <span class="flag">liên kết mẫu</span>
         </a>
         <a class="card" href="https://phananhkiennghi.dichvucong.gov.vn/" target="_blank" rel="noopener noreferrer" title="Xử lý Phản ánh kiến nghị">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-flag-outline"></use></svg></span>
           <span class="label">Xử lý Phản ánh kiến nghị</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://colllol.github.io/votranh-tthc/app/#eform" target="_blank" rel="noopener noreferrer" title="Eform Mẫu đơn — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-forms"></use></svg></span>
           <span class="label">Eform Mẫu đơn</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cong-tac-dang-doan" target="_blank" rel="noopener noreferrer" title="Bản tin Sinh hoạt chi bộ xã Vô Tranh — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-news"></use></svg></span>
           <span class="label">Bản tin Sinh hoạt chi bộ xã Vô Tranh</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cong-bo-cong-khai-to-chuc-can-bo" target="_blank" rel="noopener noreferrer" title="Danh sách CBCC — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-users-outline"></use></svg></span>
           <span class="label">Danh sách CBCC</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/gop-y-du-thao-van-ban" target="_blank" rel="noopener noreferrer" title="KHẢO SÁT LẤY Ý KIẾN — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-list-check"></use></svg></span>
           <span class="label">KHẢO SÁT LẤY Ý KIẾN</span>
-          <span class="flag">liên kết mẫu</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cai-cach-thu-tuc-hanh-chinh" target="_blank" rel="noopener noreferrer" title="TTHC cấp Sở, ngành — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-book-stack"></use></svg></span>
           <span class="label">TTHC cấp Sở, ngành</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cong-bo-cong-khai-chinh-sach-phap-luat" target="_blank" rel="noopener noreferrer" title="TTHC Đặc thù — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-file-text"></use></svg></span>
           <span class="label">TTHC Đặc thù</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://colllol.github.io/votranh-tthc/app/#doanh-nghiep" target="_blank" rel="noopener noreferrer" title="Hỗ trợ Doanh nghiệp - HKD — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-briefcase-outline"></use></svg></span>
           <span class="label">Hỗ trợ Doanh nghiệp - HKD</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+        <a class="card" href="https://mail.thainguyen.gov.vn/" target="_blank" rel="noopener noreferrer" title="Mail Công vụ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-mail-outline"></use></svg></span>
           <span class="label">Mail Công vụ</span>
-          <span class="flag">liên kết mẫu</span>
         </a>
         <a class="card" href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener noreferrer" title="Văn bản Chính phủ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-certificate"></use></svg></span>
@@ -464,24 +455,24 @@
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-gavel"></use></svg></span>
           <span class="label">Văn bản Pháp luật</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-message-outline"></use></svg></span>
           <span class="label">ZALO OA Vô Tranh</span>
-          <span class="flag">liên kết mẫu</span>
+          <span class="flag flag--warn">cần xác minh</span>
         </a>
         <a class="card" href="https://tools.pdf24.org/vi/" target="_blank" rel="noopener noreferrer" title="Công cụ PDF">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-pdf"></use></svg></span>
           <span class="label">Công cụ PDF</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cai-cach-thu-tuc-hanh-chinh" target="_blank" rel="noopener noreferrer" title="Quy trình - Biểu mẫu TTHC — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-workflow"></use></svg></span>
           <span class="label">Quy trình - Biểu mẫu TTHC</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/chuyen-doi-so" target="_blank" rel="noopener noreferrer" title="Kỹ năng số (Dành cho CBCC thi) — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-laptop"></use></svg></span>
           <span class="label">Kỹ năng số (Dành cho CBCC thi)</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
       </div>
       <div class="zone-more">
@@ -503,10 +494,9 @@
         <span class="zone-total">11 tiện ích</span>
       </div>
       <div class="grid" id="grid-zone-5" data-max="10">
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+        <a class="card" href="http://baocao.thainguyen.gov.vn/" target="_blank" rel="noopener noreferrer" title="Trang báo cáo tỉnh — HTTPS lỗi chứng chỉ, dùng http">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-analytics"></use></svg></span>
           <span class="label">Báo cáo Thái Nguyên</span>
-          <span class="flag">liên kết mẫu</span>
         </a>
         <a class="card" href="https://dangkyhkd.dkkd.gov.vn" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Hộ kinh doanh">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-briefcase-outline"></use></svg></span>
@@ -520,10 +510,10 @@
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-database-search"></use></svg></span>
           <span class="label">CSDLTTHC</span>
         </a>
-        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+        <a class="card" href="https://votranh.thainguyen.gov.vn/cong-bo-cong-khai-chinh-sach-phap-luat" target="_blank" rel="noopener noreferrer" title="Danh mục Quyết định TTHC — tham khảo bản cũ">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-file-search-outline"></use></svg></span>
           <span class="label">Danh mục Quyết định TTHC</span>
-          <span class="flag">chưa có trang</span>
+          <span class="flag flag--info">tham khảo bản cũ</span>
         </a>
         <a class="card" href="https://baocaodichvu-dvcnnmt.mae.gov.vn/vi/" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Bộ Nông nghiệp và Môi trường">
           <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-plant"></use></svg></span>
@@ -586,23 +576,27 @@
               <p class="foot-sub">Tỉnh Thái Nguyên · Cổng tiện ích số cho công dân và cán bộ</p>
             </div>
           </div>
-          <!-- [PLACEHOLDER] Dòng trụ sở duy nhất của trang — số nhà/xóm chưa có dữ liệu thật -->
+          <!-- [PLACEHOLDER] Dòng trụ sở duy nhất của trang — số nhà/đường chưa có nguồn công khai -->
           <p class="foot-addr">
             <svg class="icon" aria-hidden="true"><use href="#ic-tabler-map-pin-outline"></use></svg>
-            <span><strong>Trụ sở:</strong> <span class="ph">⬜ số nhà / xóm</span> — xã Vô Tranh, tỉnh Thái Nguyên.</span>
+            <span><strong>Trụ sở:</strong> Xã Vô Tranh, tỉnh Thái Nguyên. <span class="ph">(số nhà/đường: chưa có nguồn công khai)</span></span>
           </p>
-          <p class="foot-note">Bản demo giao diện. Hotline, địa chỉ, email và các liên kết nội bộ là dữ liệu mẫu, không dùng để liên hệ thật.</p>
+          <p class="foot-addr">
+            <svg class="icon" aria-hidden="true"><use href="#ic-world"></use></svg>
+            <span><strong>Cổng thông tin:</strong> <a href="https://votranh.thainguyen.gov.vn/" target="_blank" rel="noopener noreferrer">votranh.thainguyen.gov.vn</a></span>
+          </p>
+          <p class="foot-note">Bản demo giao diện. Số liệu liên hệ lấy từ cổng thông tin điện tử xã Vô Tranh; số nhà/đường chưa có nguồn công khai.</p>
         </div>
         <div>
           <p class="foot-title">Liên hệ</p>
           <ul class="foot-list">
             <li>
               <svg class="icon" aria-hidden="true"><use href="#ic-tabler-phone-outline"></use></svg>
-              Hotline <span class="hotline-sample">0208 xxx xxx</span> <span class="badge-sample">dữ liệu mẫu</span>
+              Hotline <a href="tel:0334929603">0334 929 603</a>
             </li>
             <li>
               <svg class="icon" aria-hidden="true"><use href="#ic-tabler-mail-outline"></use></svg>
-              ubnd@votranh.example <span class="badge-sample">dữ liệu mẫu</span>
+              <a href="mailto:buiphuongthaopm@gmail.com">buiphuongthaopm@gmail.com</a>
             </li>
             <li>
               <svg class="icon" aria-hidden="true"><use href="#ic-tabler-clock-outline"></use></svg>
@@ -621,7 +615,7 @@
       </div>
       <div class="foot-bottom">
         <span>© 2026 — Hệ thống thử nghiệm phục vụ cán bộ và công dân trên địa bàn xã Vô Tranh – tỉnh Thái Nguyên.</span>
-        <span>Góp ý giao diện: ubnd@votranh.example</span>
+        <span>Góp ý giao diện: <a href="mailto:buiphuongthaopm@gmail.com">buiphuongthaopm@gmail.com</a></span>
       </div>
     </div>
   </footer>

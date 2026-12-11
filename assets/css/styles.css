@@ -1276,3 +1276,289 @@ button {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   BẢN SẮC MÀU v2 — RULE GHI ĐÈ
+   Nguồn: vo-tranh-portal/design/tokens-v2.css PHẦN B (designer đo contrast:
+   56 cặp, 0 FAIL, min 4.64:1). Token đi kèm ở assets/css/tokens.css.
+   ⚠ Khối này PHẢI đứng sau mọi rule phía trên — đặc biệt sau dòng 1057
+   (.card[aria-disabled="true"]:hover .flag có specificity 0,4,0). Rút gọn
+   nhóm selector hover/focus bên dưới là nhãn mất màu khi hover.
+   ========================================================================== */
+
+/* ---------- B1. Hero: dải đầu trang có gradient -------------------------- */
+.site-head .head-row {
+  position: relative;
+  margin-top: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-xl);
+  background-image: var(--hero-streak), var(--hero-grad);
+  box-shadow: var(--hero-shadow);
+}
+
+/* ---------- B2. Chữ trên hero -------------------------------------------- */
+.site-head .kicker { color: var(--hero-ink-3); }
+.site-head .site-title { color: var(--hero-ink); }
+.site-head .site-province { color: var(--hero-ink-2); }
+.site-head .seal {
+  background: var(--hero-chip-bg);
+  color: var(--hero-ink);
+  box-shadow: inset 0 0 0 1px var(--hero-chip-line);
+}
+.site-head .hotline,
+.site-head .badge-sample {
+  border-color: var(--hero-chip-line);
+  background: var(--hero-chip-bg);
+  color: var(--hero-ink);
+}
+.site-head .hotline:hover {
+  border-color: var(--hero-ink-3);
+  background: var(--hero-chip-bg-strong);
+}
+.site-head .hotline .icon,
+.site-head .hotline-sample,
+.site-head .head-addr,
+.site-head .head-addr .icon,
+.site-head .badge-sample .icon { color: var(--hero-ink-2); }
+
+/* ---------- B3. Khai báo tint/edge theo nhóm -----------------------------
+   --zc đã có sẵn trong HTML (inline style trên .qn và .zone). Ở đây chỉ bổ
+   sung 2 biến còn thiếu để plate/zone-head có nền riêng từng nhóm. */
+.zone[data-zone="zone-1"], .qn[href="#zone-1"] {
+  --ztint: var(--zone-1-tint); --zedge: var(--zone-1-edge);
+}
+.zone[data-zone="zone-2"], .qn[href="#zone-2"] {
+  --ztint: var(--zone-2-tint); --zedge: var(--zone-2-edge);
+}
+.zone[data-zone="zone-3"], .qn[href="#zone-3"] {
+  --ztint: var(--zone-3-tint); --zedge: var(--zone-3-edge);
+}
+.zone[data-zone="zone-4"], .qn[href="#zone-4"] {
+  --ztint: var(--zone-4-tint); --zedge: var(--zone-4-edge);
+}
+.zone[data-zone="zone-5"], .qn[href="#zone-5"] {
+  --ztint: var(--zone-5-tint); --zedge: var(--zone-5-edge);
+}
+
+/* ---------- B4. Dải tiêu đề nhóm ----------------------------------------- */
+.zone-head {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: var(--hairline) solid var(--zedge);
+  border-left: var(--zone-bar-w) solid var(--zc);
+  border-radius: var(--radius-lg);
+  background: var(--ztint);
+}
+
+/* ---------- B5. Plate mang tint nhóm ------------------------------------- */
+.card .plate {
+  background: var(--ztint);
+  border: var(--hairline) solid var(--zedge);
+}
+.zone--lead .card .plate {
+  border: var(--ring-width) solid var(--zc);
+  background: var(--ztint);
+}
+
+/* ---------- B6. Card sống: hover đổi viền + nhấc + nền tint -------------- */
+.card:hover {
+  background: var(--ztint);
+  border-color: var(--zc);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- B7. Card placeholder: nét đứt CÓ MÀU, khác hẳn card sống ----- */
+.card--placeholder {
+  border: var(--card-ph-dash) dashed var(--zc);
+  background: var(--ztint);
+}
+.card--placeholder .plate {
+  background: var(--color-surface);
+  border-color: var(--zc);
+}
+.card--placeholder .plate .icon { color: var(--zc); }
+.card--placeholder:hover { background: var(--ztint); border-color: var(--zc); }
+.card[aria-disabled="true"]:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--zc);
+}
+
+/* ---------- B8. Flag: 4 kiểu, CSS KHÔNG gắn với chuỗi chữ ----------------
+   Lớp flag--neutral / flag--info / flag--warn / flag--ok đặt trong HTML.
+   Ánh xạ hiện tại: "chưa có trang" → neutral · "tham khảo bản cũ" → info ·
+   "cần xác minh" → warn. */
+.card .flag {
+  border: var(--hairline) solid var(--flag-neutral-line);
+  background: var(--flag-neutral-bg);
+  color: var(--flag-neutral-ink);
+}
+
+/* ⚠ BẪY ĐÃ ĐO ĐƯỢC: rule .card[aria-disabled="true"]:hover .flag ở trên có
+   ĐỘ ƯU TIÊN (0,4,0), CAO HƠN .card .flag.flag--info (0,3,0). Nếu chỉ viết 3
+   lớp, hover lên thẻ placeholder là nhãn mất màu, quay về xám. Vì vậy mỗi
+   kiểu phải khai báo cả trạng thái hover/focus với (0,5,0). */
+.card[aria-disabled="true"]:hover .flag,
+.card[aria-disabled="true"]:focus-visible .flag {
+  border-color: var(--flag-neutral-line);
+  background: var(--flag-neutral-bg);
+  color: var(--flag-neutral-ink);
+}
+
+.card .flag.flag--info,
+.card[aria-disabled="true"]:hover .flag.flag--info,
+.card[aria-disabled="true"]:focus-visible .flag.flag--info {
+  border-color: var(--flag-info-line);
+  background: var(--flag-info-bg);
+  color: var(--flag-info-ink);
+}
+.card .flag.flag--warn,
+.card[aria-disabled="true"]:hover .flag.flag--warn,
+.card[aria-disabled="true"]:focus-visible .flag.flag--warn {
+  border-color: var(--flag-warn-line);
+  background: var(--flag-warn-bg);
+  color: var(--flag-warn-ink);
+}
+.card .flag.flag--ok,
+.card[aria-disabled="true"]:hover .flag.flag--ok,
+.card[aria-disabled="true"]:focus-visible .flag.flag--ok {
+  border-color: var(--flag-ok-line);
+  background: var(--flag-ok-bg);
+  color: var(--flag-ok-ink);
+}
+.card .flag.flag--neutral,
+.card[aria-disabled="true"]:hover .flag.flag--neutral,
+.card[aria-disabled="true"]:focus-visible .flag.flag--neutral {
+  border-color: var(--flag-neutral-line);
+  background: var(--flag-neutral-bg);
+  color: var(--flag-neutral-ink);
+}
+
+/* Huy hiệu ngoài hero dùng cùng kiểu info. */
+.badge-sample {
+  border-color: var(--flag-info-line);
+  background: var(--flag-info-bg);
+  color: var(--flag-info-ink);
+}
+.badge-sample .icon { color: var(--flag-info-ink); }
+
+/* ---------- B9. Quicknav + thanh tìm kiếm + expander --------------------- */
+.qn:hover {
+  border-color: var(--zc);
+  background: var(--ztint);
+}
+.qn[aria-current="true"] {
+  border-color: var(--zc);
+  background: var(--zc);
+  color: var(--color-accent-ink);
+}
+.btn-more:hover {
+  border-color: var(--zc);
+  background: var(--ztint);
+}
+.empty-mark {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* ---------- B10. Thông báo: pastel thông tin ----------------------------- */
+.notice {
+  border-color: var(--notice-line);
+  background: var(--notice-bg);
+}
+.notice-tag {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* ---------- B11. Footer: dải gradient ăn với hero ------------------------ */
+.site-foot {
+  position: relative;
+  border-top: 0;
+}
+.site-foot::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: var(--hero-bar-h);
+  background: var(--hero-grad);
+}
+
+/* ---------- B12. Mobile: hero bớt padding khi xếp dọc -------------------- */
+@media (max-width: 720px) {
+  .site-head .head-row { padding: var(--space-5) var(--space-4); }
+}
+
+/* ---------- B13. Sửa neo quicknav trên mobile (LỖI CÓ SẴN TỪ v1) ---------
+   Đo thật ở 390×844: thanh công cụ sticky cao 168px nhưng styles.css:867 hạ
+   --sticky-offset xuống 156px → bấm quicknav thì 12px đầu của .zone-head nằm
+   DƯỚI thanh công cụ (gap = −12px). Sửa bằng đúng con số đo được: 156 → 168. */
+@media (max-width: 720px) {
+  :root { --sticky-offset: 168px; }
+}
+
+/* ==========================================================================
+   LIÊN KẾT LIÊN HỆ THẬT (t8) — hotline/email/cổng đã có giá trị thật
+   Trước đây các chỗ này là chữ mẫu (0208 xxx xxx / ubnd@votranh.example) nên
+   không cần màu link. Nay là <a href="tel:|mailto:|https:"> nên phải chỉnh để
+   không mất tương phản trên hero gradient và không phá nhịp footer.
+   ========================================================================== */
+
+/* Số hotline trong .hotline (hero): kế thừa màu chữ của chip, không dùng
+   --color-accent (#1d4ed8) vì trên nền gradient xanh chỉ đạt ~1,1:1.
+   min-height 24px: vùng chạm tối thiểu (WCAG 2.5.8) — link chữ 14px chỉ cao
+   22px nếu để inline thường. */
+.hotline a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hotline a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Link trong .notice và .foot-addr / .foot-list / .foot-bottom */
+.notice a,
+.foot-addr a,
+.foot-list a,
+.foot-bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.notice a {
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.notice a:hover,
+.foot-addr a:hover,
+.foot-list a:hover,
+.foot-bottom a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Khung focus dùng chung cho link liên hệ (a11y: focus-visible rõ ràng) */
+.hotline a:focus-visible,
+.notice a:focus-visible,
+.foot-addr a:focus-visible,
+.foot-list a:focus-visible,
+.foot-bottom a:focus-visible {
+  outline: var(--ring-width) solid currentColor;
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+
