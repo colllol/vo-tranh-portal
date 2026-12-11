@@ -1,0 +1,137 @@
+/* ==========================================================================
+   xã Vô Tranh — cổng tiện ích hành chính công
+   Design tokens · nguồn DUY NHẤT cho màu / font / spacing / radius / shadow.
+   Không file nào được viết giá trị màu, cỡ chữ, khoảng cách hay bo góc thô.
+   Style card: "Minimal — nhiều khoảng trắng, hairline, đen–trắng + một điểm xanh"
+   đã hiện đại hoá theo chỉ đạo "hiện đại kiểu product": card mềm, shadow rất nhẹ,
+   viền mảnh, màu nhấn tươi. KHÔNG dùng nền be / đỏ cờ của trang gốc.
+   ========================================================================== */
+
+:root {
+  /* ---------- Bề mặt & mực ---------- */
+  --color-bg: #fafaf9;            /* nền trang */
+  --color-surface: #ffffff;       /* card, thanh công cụ, header */
+  --color-surface-2: #f4f4f5;     /* bề mặt phụ: plate icon, hover, chip */
+  --color-surface-3: #ebebee;     /* bề mặt phụ đậm hơn: pressed, track */
+  --color-text: #18181b;          /* chữ chính */
+  --color-text-2: #3f3f46;        /* chữ phụ đậm (nhãn card, chữ trong plate) */
+  --color-muted: #6b6b73;         /* chữ mờ — 5.0:1 trên nền trang */
+  --color-line: #e4e4e7;          /* hairline */
+  --color-line-strong: #d4d4d8;   /* hairline khi cần rõ hơn */
+
+  /* ---------- Hành động ---------- */
+  --color-primary: #18181b;       /* nút chính, mark nhận diện */
+  --color-primary-ink: #ffffff;   /* chữ trên nền primary (17.7:1) */
+  --color-primary-hover: #2b2b31;
+  --color-accent: #2563eb;        /* link, focus, điểm nhấn (5.2:1 trên trắng) */
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 8%, #ffffff);
+  --color-accent-line: color-mix(in srgb, var(--color-accent) 26%, #ffffff);
+
+  /* ---------- Trạng thái ---------- */
+  --color-success: #0b6b43;
+  --color-warning: #a16207;
+  --color-danger: #b42318;
+  --color-focus: var(--color-accent);
+
+  /* ---------- 5 nhóm tiện ích (định danh nhóm) ----------
+     Bản thiết kế dùng MỘT màu nhấn duy nhất: nhóm được phân biệt bằng số thứ tự
+     + tên nhóm, không bằng 5 màu khác nhau (tránh lặp lại bảng màu gốc).
+     5 token giữ nguyên tên để builder có thể tách màu riêng cho từng nhóm sau này;
+     hiện tại cả 5 trỏ về --color-accent. Đo WCAG 2.1: accent trên trắng = 5.2:1. */
+  --zone-1: var(--color-accent);  /* 1 · Tiện ích số ưu tiên */
+  --zone-2: var(--color-accent);  /* 2 · Liên hệ Hỗ trợ */
+  --zone-3: var(--color-accent);  /* 3 · Hệ thống điều phối & Một cửa */
+  --zone-4: var(--color-accent);  /* 4 · Nội bộ & Tiện ích hỗ trợ khác */
+  --zone-5: var(--color-accent);  /* 5 · Thống kê - Báo cáo */
+  --zone-1-soft: var(--color-accent-soft);
+  --zone-2-soft: var(--color-accent-soft);
+  --zone-3-soft: var(--color-accent-soft);
+  --zone-4-soft: var(--color-accent-soft);
+  --zone-5-soft: var(--color-accent-soft);
+
+  /* ---------- Chữ ---------- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 30px;
+  --text-3xl: 36px;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-wide: 0.08em;
+
+  /* ---------- Khoảng cách (bội số của 4) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+
+  /* ---------- Bo góc ---------- */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* ---------- Bóng (rất nhẹ, theo style card) ---------- */
+  --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.06);
+  --shadow-md: 0 2px 4px rgb(24 24 27 / 0.05), 0 8px 20px -6px rgb(24 24 27 / 0.1);
+  --shadow-lg: 0 4px 8px rgb(24 24 27 / 0.05), 0 24px 48px -12px rgb(24 24 27 / 0.16);
+
+  /* ---------- Bố cục ---------- */
+  --container: 1200px;
+  --gutter: var(--space-4);
+  --sticky-offset: 168px;        /* chiều cao thanh công cụ sticky + đệm cho scroll-margin */
+  --tap-min: 44px;               /* vùng chạm tối thiểu trên cảm ứng */
+
+  /* ---------- Đường nét ---------- */
+  --hairline: 1px;
+  --ring-width: 2px;
+  --plate-size: 56px;
+  --plate-glyph: 13px;
+  --field-h: 44px;               /* chiều cao input search (và vùng chạm) */
+  --field-pad-lead: 42px;        /* chừa chỗ cho icon kính lúp bên trái */
+  --field-pad-clear: 44px;       /* chừa chỗ cho nút xoá bên phải */
+
+  /* ---------- Động tác ---------- */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-sheet: 320ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-sheet: 0ms;
+  }
+}

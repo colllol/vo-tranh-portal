@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Cổng tiện ích hành chính công xã Vô Tranh · tỉnh Thái Nguyên</title>
+  <meta name="description" content="Cổng tiện ích số phục vụ công dân và cán bộ, công chức xã Vô Tranh, tỉnh Thái Nguyên. Bản demo giao diện — số liệu liên hệ là dữ liệu mẫu.">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!--
+    BẢN DEMO GIAO DIỆN — xã Vô Tranh, tỉnh Thái Nguyên.
+    Mọi dữ liệu liên hệ (hotline, email, số nhà) là DỮ LIỆU MẪU, xem chú thích
+    [PLACEHOLDER] trong file. Các thẻ gắn class "card--placeholder" chưa có
+    trang đích thật: href="#" + aria-disabled="true".
+    Không có network call: icon là sprite inline ngay dưới đây, JS/CSS cục bộ.
+  -->
+  <!-- Sprite SVG inline: công thức <use href="#id"> chạy được cả trên file:// -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<!-- sprite.svg — nguồn icon duy nhất của site. Bản sao được INLINE vào index.html
+     (sprite-inline) để <use href="#id"> chạy được trên file:// — Chrome chặn
+     tham chiếu use tới file .svg bên ngoài khi mở bằng giao thức file. -->
+<symbol id="ic-tabler-map-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13"/><path d="M9 4v13"/><path d="M15 7v13"/></symbol>
+<symbol id="ic-tabler-book-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></symbol>
+<symbol id="ic-tabler-qrcode-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M7 17l0 .01"/><path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M7 7l0 .01"/><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M17 7l0 .01"/><path d="M14 14l3 0"/><path d="M20 14l0 .01"/><path d="M14 14l0 3"/><path d="M14 20l3 0"/><path d="M17 17l3 0"/><path d="M20 17l0 3"/></symbol><symbol id="ic-tabler-file-search-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/><path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/><path d="M18.5 19.5l2.5 2.5"/></symbol>
+<symbol id="ic-tabler-flag-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9"/><path d="M5 21v-7"/></symbol>
+<symbol id="ic-tabler-users-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol>
+<symbol id="ic-tabler-address-book-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v12a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2"/><path d="M10 16h6"/><path d="M11 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 8h3"/><path d="M4 12h3"/><path d="M4 16h3"/></symbol>
+<symbol id="ic-tabler-stethoscope-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1"/><path d="M8 15a6 6 0 1 0 12 0v-3"/><path d="M11 3v2"/><path d="M6 3v2"/><path d="M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></symbol>
+<symbol id="ic-tabler-palette-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol>
+<symbol id="ic-tabler-shield-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></symbol>
+<symbol id="ic-tabler-shield-lock-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M11 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12 12l0 2.5"/></symbol>
+<symbol id="ic-tabler-lock-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol>
+<symbol id="ic-tabler-cash-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3"/><path d="M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/></symbol><symbol id="ic-tabler-search-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol>
+<symbol id="ic-tabler-x-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol>
+<symbol id="ic-tabler-chevron-down-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6 -6"/></symbol>
+<symbol id="ic-tabler-arrow-up-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/></symbol>
+<symbol id="ic-tabler-arrow-right-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+<symbol id="ic-tabler-phone-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></symbol>
+<symbol id="ic-tabler-map-pin-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/></symbol>
+<symbol id="ic-tabler-message-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12"/></symbol>
+<symbol id="ic-tabler-clock-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="ic-tabler-file-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/></symbol>
+<symbol id="ic-tabler-link-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></symbol>
+<symbol id="ic-tabler-help-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 17l0 .01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/></symbol>
+<symbol id="ic-tabler-user-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol>
+<symbol id="ic-tabler-chart-bar-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14"/><path d="M4 20h14"/></symbol>
+<symbol id="ic-tabler-home-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol>
+<symbol id="ic-tabler-mail-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/></symbol>
+<symbol id="ic-tabler-info-circle-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol>
+<symbol id="ic-tabler-chevron-right-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></symbol>
+<symbol id="ic-tabler-check-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol id="ic-tabler-chart-line-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l16 0"/><path d="M4 15l4 -6l4 2l4 -5l4 4"/></symbol>
+<symbol id="ic-tabler-database-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></symbol>
+<symbol id="ic-tabler-briefcase-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/><path d="M12 12l0 .01"/><path d="M3 13a20 20 0 0 0 18 0"/></symbol>
+
+﻿<symbol id="ic-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9h16v12"/><path d="M4 9l8-5 8 5"/><path d="M9 21v-7"/><path d="M15 21v-7"/></symbol>
+<symbol id="ic-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v7a4 4 0 0 0 4 4h8"/><path d="M14 11l4 4-4 4"/><path d="M6 4a1.5 1.5 0 1 0 0 -.01"/></symbol>
+<symbol id="ic-forms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 8h3"/><path d="M9 13h7"/><path d="M9 17h7"/></symbol>
+<symbol id="ic-plant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 16c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></symbol>
+<symbol id="ic-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M7 20h10"/><path d="M5 8h14"/><path d="M5 8 3 13a2.6 2.6 0 0 0 5 0z"/><path d="M19 8l-2 5a2.6 2.6 0 0 0 5 0z"/></symbol>
+<symbol id="ic-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12.5V18c0 1 2.2 2 5 2s5-1 5-2v-5.5"/><path d="M21 10v5"/></symbol>
+<symbol id="ic-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V10l5 3V10l5 3V7l6 4v10"/><path d="M8 21v-3"/><path d="M13 21v-3"/><path d="M18 21v-3"/></symbol>
+<symbol id="ic-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M17.5 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/><path d="M16 14.5a4 4 0 0 1 5 3.8V20"/></symbol>
+<symbol id="ic-crane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h8"/><path d="M9 21V5"/><path d="M9 5h11"/><path d="M15 5v3"/><path d="M15 8h4"/><path d="M5 5h4"/></symbol>
+<symbol id="ic-heart-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="M5 12h3l2-3 3 6 2-3h4"/></symbol>
+<symbol id="ic-accessible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><path d="M10 7v6h5l3 6"/><path d="M10 10H6"/><path d="M6 13a5 5 0 1 0 5 5"/></symbol>
+<symbol id="ic-id-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><path d="M5 16c.7-1.3 1.8-2 3-2s2.3.7 3 2"/><path d="M14 10h5"/><path d="M14 13h4"/></symbol>
+<symbol id="ic-world" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14.5 0 18-3-3.5-3-14.5 0-18z"/></symbol>
+<symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="ic-pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 3.5A9 9 0 0 1 20.5 10H14z"/></symbol>
+<symbol id="ic-qr-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/><path d="M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8h3v3H8z"/><path d="M13 8h3v3h-3z"/><path d="M8 13h3v3H8z"/><path d="M13 13h3v3h-3z"/></symbol>
+<symbol id="ic-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3h5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 11h5a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/><path d="M4 15h6a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="ic-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 12h7"/><path d="M9 16h7"/></symbol>
+<symbol id="ic-gavel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h8"/><path d="M7 21l6-6"/><path d="M9 9l6 6"/><path d="M13 5l6 6-2 2-6-6z"/></symbol>
+<symbol id="ic-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a1 1 0 0 1 1 1v13a2 2 0 0 0 2 2H5a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1z"/><path d="M17 9h2a1 1 0 0 1 1 1v9"/><path d="M7 9h6"/><path d="M7 13h6"/><path d="M7 17h4"/></symbol>
+<symbol id="ic-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 18v-6h1.6a1.7 1.7 0 0 1 0 3.4H9"/></symbol>
+<symbol id="ic-certificate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M6 8h7"/><path d="M6 11h5"/><path d="M16 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path d="M14.5 21.5L14 23l2-1 2 1-.5-1.5"/></symbol>
+<symbol id="ic-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14a1 1 0 0 1 1 1v9H4V7a1 1 0 0 1 1-1z"/><path d="M2 19h20"/></symbol>
+<symbol id="ic-credit-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M3 10h18"/><path d="M7 15h4"/></symbol>
+<symbol id="ic-database-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5c3.3 0 6 1.1 6 2.5s-2.7 2.5-6 2.5-6-1.1-6-2.5 2.7-2.5 6-2.5z"/><path d="M4 6v7c0 1.4 2.7 2.5 6 2.5"/><path d="M16 6v4"/><path d="M13 15.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0z"/><path d="M18.5 18.5L21 21"/></symbol>
+<symbol id="ic-list-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 5.5l1.5 1.5L8 4.5"/><path d="M4 11.5l1.5 1.5L8 10.5"/><path d="M4 17.5l1.5 1.5L8 16.5"/></symbol>
+<symbol id="ic-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M12 4v4"/><path d="M12 4a1 1 0 1 0 0-.01"/><path d="M9 13v2"/><path d="M15 13v2"/><path d="M2 13v3"/><path d="M22 13v3"/></symbol>
+<symbol id="ic-analytics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 4-6"/><path d="M7 15h.01"/></symbol>
+<symbol id="ic-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z"/><path d="M12 8v5"/><path d="M12 16h.01"/></symbol>
+<symbol id="ic-temple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V11h12v10"/><path d="M3 11l9-6 9 6"/><path d="M12 5V2.5"/><path d="M10 21v-5h4v5"/></symbol>
+<symbol id="ic-workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/><path d="M18 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/><path d="M6 8.5V13a3 3 0 0 0 3 3h6.5"/></symbol>
+<symbol id="ic-doc-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v6"/><path d="M14 3v5h5"/><path d="M5 4v16a1 1 0 0 0 1 1h5"/><path d="M13 15.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0z"/><path d="M18.5 18.5L21 21"/></symbol>
+<symbol id="ic-book-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4z"/><path d="M11 9h6a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-6"/><path d="M20 7v14"/><path d="M6 8h3"/></symbol>
+
+  <!-- Ký hiệu nhận diện MỚI của xã Vô Tranh (không phải logo của đơn vị cũ):
+       monogram "V" trong khung bo góc, nét đơn sắc, cùng phong cách Tabler. -->
+  <symbol id="ic-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+    <path d="M7.75 8.25 12 16.25l4.25-8"/>
+    <path d="M9.9 13.4h4.2"/>
+  </symbol>
+</svg>
+
+  <a class="skip" href="#main">Bỏ qua tới nội dung chính</a>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+
+  <!-- ===== Header: ký hiệu nhận diện + tên đơn vị + hotline (mẫu) + thông báo ===== -->
+  <header class="site-head">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="brand">
+          <span class="seal" aria-hidden="true"><svg class="icon"><use href="#ic-mark"></use></svg></span>
+          <div class="brand-text">
+            <p class="kicker">Trung tâm phục vụ hành chính công</p>
+            <h1 class="site-title">Xã Vô Tranh <span class="site-province">· tỉnh Thái Nguyên</span></h1>
+          </div>
+        </div>
+        <div class="head-meta">
+          <p class="head-meta-line">
+            <span class="hotline">
+              <svg class="icon" aria-hidden="true"><use href="#ic-tabler-phone-outline"></use></svg>
+              Hotline <span class="hotline-sample">0208 xxx xxx</span>
+            </span>
+            <span class="badge-sample" title="Số hotline thật chưa được cung cấp — đây là số mẫu">
+              <svg class="icon" aria-hidden="true"><use href="#ic-tabler-info-circle-outline"></use></svg>
+              dữ liệu mẫu
+            </span>
+          </p>
+          <p class="head-meta-line">
+            <span class="hotline">
+              <svg class="icon" aria-hidden="true"><use href="#ic-tabler-clock-outline"></use></svg>
+              7:30 – 17:00, thứ Hai – thứ Sáu
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="notice" role="note">
+        <span class="notice-tag">Thông báo</span>
+        <p>Bản demo giao diện — tiện ích số phục vụ Công dân và cán bộ, công chức xã Vô Tranh. Hotline, địa chỉ và email là dữ liệu mẫu; các mục gắn nhãn “chưa có trang” sẽ được nối khi có hệ thống thật.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Thanh công cụ: tìm kiếm + điều hướng 5 nhóm ===== -->
+  <div class="toolbar-shell">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="search" role="search">
+          <span class="search-lead">
+            <svg class="icon" aria-hidden="true"><use href="#ic-tabler-search-outline"></use></svg>
+          </span>
+          <label class="sr-only" for="q">Tìm tiện ích theo tên hệ thống, bộ ngành, báo cáo</label>
+          <input class="search-input" id="q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Tìm theo tên hệ thống, bộ ngành, báo cáo… (gõ không dấu vẫn được)">
+          <button class="search-clear" id="clear" type="button" aria-label="Xoá từ khoá tìm kiếm">
+            <svg class="icon" aria-hidden="true"><use href="#ic-tabler-x-outline"></use></svg>
+          </button>
+        </div>
+        <p class="toolbar-meta">
+          <span class="result-count" id="count" aria-live="polite"><strong>64</strong> tiện ích trong 5 nhóm</span>
+        </p>
+        <nav class="quicknav" aria-label="Chuyển nhanh tới nhóm tiện ích">
+          <a class="qn" href="#zone-1" data-qn style="--zc:var(--zone-1)" aria-current="true">
+            <span class="ord" aria-hidden="true">1</span><span class="qn-full">Tiện ích số ưu tiên</span><span class="qn-short">Ưu tiên</span>
+          </a>
+          <a class="qn" href="#zone-2" data-qn style="--zc:var(--zone-2)">
+            <span class="ord" aria-hidden="true">2</span><span class="qn-full">Liên hệ Hỗ trợ</span><span class="qn-short">Hỗ trợ</span>
+          </a>
+          <a class="qn" href="#zone-3" data-qn style="--zc:var(--zone-3)">
+            <span class="ord" aria-hidden="true">3</span><span class="qn-full">Điều phối &amp; Một cửa</span><span class="qn-short">Một cửa</span>
+          </a>
+          <a class="qn" href="#zone-4" data-qn style="--zc:var(--zone-4)">
+            <span class="ord" aria-hidden="true">4</span><span class="qn-full">Nội bộ &amp; Tiện ích khác</span><span class="qn-short">Nội bộ</span>
+          </a>
+          <a class="qn" href="#zone-5" data-qn style="--zc:var(--zone-5)">
+            <span class="ord" aria-hidden="true">5</span><span class="qn-full">Thống kê - Báo cáo</span><span class="qn-short">Báo cáo</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Nội dung chính: 5 nhóm tiện ích (64 mục) ===== -->
+  <main class="wrap" id="main">
+
+    <!-- Nhóm 1 · 5 mục · plate tròn viền màu nhóm (dấu hiệu của bản gốc) -->
+    <section class="zone zone--lead" id="zone-1" data-zone="zone-1" data-expanded="0" style="--zc:var(--zone-1)">
+      <div class="zone-head">
+        <span class="zone-num" aria-hidden="true">1</span>
+        <div class="zone-title">
+          <h2 class="zone-name">Tiện ích số ưu tiên</h2>
+          <p class="zone-desc">Các công cụ dùng thường xuyên nhất</p>
+        </div>
+        <span class="zone-total">5 tiện ích</span>
+      </div>
+      <div class="grid" id="grid-zone-1" data-max="10">
+        <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=21.6833,105.7627" target="_blank" rel="noopener noreferrer" title="Bản đồ số Vô Tranh">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-map-outline"></use></svg></span>
+          <span class="label">Bản đồ số Vô Tranh</span>
+          <span class="flag">vị trí tạm</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-doc-search"></use></svg></span>
+          <span class="label">Tra cứu Thủ tục hành chính</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-forms"></use></svg></span>
+          <span class="label">Eform mẫu đơn điện tử</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-book-stack"></use></svg></span>
+          <span class="label">Sổ tay Hướng dẫn Dịch vụ công</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card" href="https://dichvucong.gov.vn" target="_blank" rel="noopener noreferrer" title="Cổng Dịch vụ công Quốc gia (nộp hồ sơ trực tuyến)">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-world"></use></svg></span>
+          <span class="label">Cổng Dịch vụ công Quốc gia</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Nhóm 2 · 5 mục -->
+    <section class="zone" id="zone-2" data-zone="zone-2" data-expanded="0" style="--zc:var(--zone-2)">
+      <div class="zone-head">
+        <span class="zone-num" aria-hidden="true">2</span>
+        <div class="zone-title">
+          <h2 class="zone-name">Liên hệ Hỗ trợ</h2>
+          <p class="zone-desc">Đầu mối liên hệ và tra cứu cán bộ</p>
+        </div>
+        <span class="zone-total">5 tiện ích</span>
+      </div>
+      <div class="grid" id="grid-zone-2" data-max="10">
+        <a class="card" href="#assistant" data-assistant-open title="Trợ lý ảo Vô Tranh — đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-bot"></use></svg></span>
+          <span class="label">Trợ lý ảo Vô Tranh</span>
+          <span class="flag">bản demo</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-users-outline"></use></svg></span>
+          <span class="label">Danh sách CBCC Bộ phận Một cửa</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-address-book-outline"></use></svg></span>
+          <span class="label">Danh bạ Lãnh đạo xã và các ngành</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-community"></use></svg></span>
+          <span class="label">Danh bạ Cán bộ 30 xóm</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-message-outline"></use></svg></span>
+          <span class="label">Zalo Mini App HCC Vô Tranh</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Nhóm 3 · 20 mục · mặc định thu gọn 10/20 -->
+    <section class="zone" id="zone-3" data-zone="zone-3" data-expanded="0" style="--zc:var(--zone-3)">
+      <div class="zone-head">
+        <span class="zone-num" aria-hidden="true">3</span>
+        <div class="zone-title">
+          <h2 class="zone-name">Hệ thống điều phối &amp; Một cửa điện tử cấp Bộ</h2>
+          <p class="zone-desc">Cổng một cửa của các bộ, ngành và của tỉnh</p>
+        </div>
+        <span class="zone-total">20 tiện ích</span>
+      </div>
+      <div class="grid" id="grid-zone-3" data-max="10">
+        <a class="card" href="https://quantricong.dichvucong.gov.vn/" target="_blank" rel="noopener noreferrer" title="Hệ thống điều phối giải quyết TTHC">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">Hệ thống điều phối giải quyết TTHC</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Cần xác minh địa chỉ website">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-bank"></use></svg></span>
+          <span class="label">Một cửa điện tử tỉnh Thái Nguyên</span>
+          <span class="flag">cần xác minh</span>
+        </a>
+        <a class="card" href="https://motcua.moha.gov.vn" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Nội vụ">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-id-card"></use></svg></span>
+          <span class="label">Một cửa Bộ Nội vụ</span>
+        </a>
+        <a class="card" href="https://motcua.moh.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Y tế">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-stethoscope-outline"></use></svg></span>
+          <span class="label">Một cửa Bộ Y tế</span>
+        </a>
+        <a class="card" href="https://motcuannmt.mae.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Nông nghiệp và Môi trường">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-plant"></use></svg></span>
+          <span class="label">Một cửa Bộ Nông nghiệp và Môi trường</span>
+        </a>
+        <a class="card" href="https://motcua.moj.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Tư pháp">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-scale"></use></svg></span>
+          <span class="label">Một cửa Bộ Tư pháp</span>
+        </a>
+        <a class="card" href="https://motcua.moet.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Giáo dục và Đào tạo">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-school"></use></svg></span>
+          <span class="label">Một cửa Bộ GD&amp;ĐT</span>
+        </a>
+        <a class="card" href="https://motcua-tthc.moit.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Công Thương">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-factory"></use></svg></span>
+          <span class="label">Một cửa Bộ Công thương</span>
+        </a>
+        <a class="card" href="https://gqtthc.bdttg.gov.vn/Default.aspx?tabid=39&amp;language=vi-VN" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Dân tộc và Tôn giáo">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-temple"></use></svg></span>
+          <span class="label">Một cửa Bộ Dân tộc và Tôn giáo</span>
+        </a>
+        <a class="card" href="https://motcuabxd.moc.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-crane"></use></svg></span>
+          <span class="label">Một cửa Bộ Xây dựng</span>
+        </a>
+        <a class="card" href="https://dichvucong.bvhttdl.gov.vn/tiepnhan" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Văn hoá, Thể thao và Du lịch">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-palette-outline"></use></svg></span>
+          <span class="label">Một cửa Bộ VH-TT&amp;DL</span>
+        </a>
+        <a class="card" href="https://vimda.moh.gov.vn/" target="_blank" rel="noopener noreferrer" title="Thiết bị Y tế">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-heart-monitor"></use></svg></span>
+          <span class="label">Thiết bị Y tế</span>
+        </a>
+        <a class="card" href="https://nguoikhuyettat.moh.gov.vn/login" target="_blank" rel="noopener noreferrer" title="Người Khuyết tật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-accessible"></use></svg></span>
+          <span class="label">Người Khuyết tật</span>
+        </a>
+        <a class="card" href="https://dichvucong.mod.gov.vn/" target="_blank" rel="noopener noreferrer" title="Dịch vụ công Bộ Quốc phòng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-shield-outline"></use></svg></span>
+          <span class="label">DVC Bộ Quốc phòng</span>
+        </a>
+        <a class="card" href="https://dichvucong.bocongan.gov.vn/" target="_blank" rel="noopener noreferrer" title="Dịch vụ công Bộ Công an">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-shield-lock-outline"></use></svg></span>
+          <span class="label">DVC Bộ Công an</span>
+        </a>
+        <a class="card" href="https://dichvucong.ca.gov.vn/" target="_blank" rel="noopener noreferrer" title="Dịch vụ công Ban Cơ yếu Chính phủ">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-lock-outline"></use></svg></span>
+          <span class="label">DVC Ban Cơ yếu</span>
+        </a>
+        <a class="card" href="https://dichvucong.mof.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Tài chính (hệ thống cũ)">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-cash-outline"></use></svg></span>
+          <span class="label">Một cửa Bộ Tài chính 1</span>
+        </a>
+        <a class="card" href="https://tthc.mof.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Tài chính (hệ thống mới)">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-credit-card"></use></svg></span>
+          <span class="label">Một cửa Bộ Tài chính (mới)</span>
+        </a>
+        <a class="card" href="https://bpmc.mofa.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Ngoại giao">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-link-outline"></use></svg></span>
+          <span class="label">Một cửa Bộ Ngoại giao</span>
+        </a>
+        <a class="card" href="https://motcua.mst.gov.vn/" target="_blank" rel="noopener noreferrer" title="Một cửa Bộ Khoa học và Công nghệ">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-flask"></use></svg></span>
+          <span class="label">Một cửa Bộ Khoa học và Công nghệ</span>
+        </a>
+      </div>
+      <div class="zone-more">
+        <button class="btn-more" type="button" aria-expanded="false" aria-controls="grid-zone-3">
+          <span class="btn-more-text">Xem tất cả 20 mục</span>
+          <svg class="icon chev" aria-hidden="true"><use href="#ic-tabler-chevron-down-outline"></use></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Nhóm 4 · 23 mục · mặc định thu gọn 10/23 · KHÔNG có card "Phân tích dữ liệu 766 - 2085" -->
+    <section class="zone" id="zone-4" data-zone="zone-4" data-expanded="0" style="--zc:var(--zone-4)">
+      <div class="zone-head">
+        <span class="zone-num" aria-hidden="true">4</span>
+        <div class="zone-title">
+          <h2 class="zone-name">Nội bộ &amp; Tiện ích hỗ trợ</h2>
+          <p class="zone-desc">Công cụ nội bộ, văn bản và biểu mẫu</p>
+        </div>
+        <span class="zone-total">23 tiện ích</span>
+      </div>
+      <div class="grid" id="grid-zone-4" data-max="10">
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-chart-bar-outline"></use></svg></span>
+          <span class="label">Báo cáo hồ sơ Vô Tranh</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-file-outline"></use></svg></span>
+          <span class="label">Quản lý văn bản điện tử</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Cần xác minh địa chỉ website">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-home-outline"></use></svg></span>
+          <span class="label">Cổng Thông tin điện tử xã Vô Tranh</span>
+          <span class="flag">cần xác minh</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-chart-line-outline"></use></svg></span>
+          <span class="label">Đánh giá KPI Thái Nguyên</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-qr-scan"></use></svg></span>
+          <span class="label">Tạo mã QR</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-dashboard"></use></svg></span>
+          <span class="label">Egov DSS Vô Tranh</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-id-card"></use></svg></span>
+          <span class="label">Hướng dẫn tích hợp giấy tờ VNeID</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-database-outline"></use></svg></span>
+          <span class="label">Kho dữ liệu Thái Nguyên</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card" href="https://phananhkiennghi.dichvucong.gov.vn/" target="_blank" rel="noopener noreferrer" title="Xử lý Phản ánh kiến nghị">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-flag-outline"></use></svg></span>
+          <span class="label">Xử lý Phản ánh kiến nghị</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-forms"></use></svg></span>
+          <span class="label">Eform Mẫu đơn</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-news"></use></svg></span>
+          <span class="label">Bản tin Sinh hoạt chi bộ xã Vô Tranh</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-users-outline"></use></svg></span>
+          <span class="label">Danh sách CBCC</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-list-check"></use></svg></span>
+          <span class="label">KHẢO SÁT LẤY Ý KIẾN</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-book-stack"></use></svg></span>
+          <span class="label">TTHC cấp Sở, ngành</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-file-text"></use></svg></span>
+          <span class="label">TTHC Đặc thù</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-briefcase-outline"></use></svg></span>
+          <span class="label">Hỗ trợ Doanh nghiệp - HKD</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-mail-outline"></use></svg></span>
+          <span class="label">Mail Công vụ</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card" href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener noreferrer" title="Văn bản Chính phủ">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-certificate"></use></svg></span>
+          <span class="label">Văn bản Chính phủ</span>
+        </a>
+        <a class="card" href="https://vbpl.vn/" target="_blank" rel="noopener noreferrer" title="Văn bản Pháp luật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-gavel"></use></svg></span>
+          <span class="label">Văn bản Pháp luật</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-message-outline"></use></svg></span>
+          <span class="label">ZALO OA Vô Tranh</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card" href="https://tools.pdf24.org/vi/" target="_blank" rel="noopener noreferrer" title="Công cụ PDF">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-pdf"></use></svg></span>
+          <span class="label">Công cụ PDF</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">Quy trình - Biểu mẫu TTHC</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-laptop"></use></svg></span>
+          <span class="label">Kỹ năng số (Dành cho CBCC thi)</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+      </div>
+      <div class="zone-more">
+        <button class="btn-more" type="button" aria-expanded="false" aria-controls="grid-zone-4">
+          <span class="btn-more-text">Xem tất cả 23 mục</span>
+          <svg class="icon chev" aria-hidden="true"><use href="#ic-tabler-chevron-down-outline"></use></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Nhóm 5 · 11 mục · mặc định thu gọn 10/11 -->
+    <section class="zone" id="zone-5" data-zone="zone-5" data-expanded="0" style="--zc:var(--zone-5)">
+      <div class="zone-head">
+        <span class="zone-num" aria-hidden="true">5</span>
+        <div class="zone-title">
+          <h2 class="zone-name">Thống kê - Báo cáo</h2>
+          <p class="zone-desc">Báo cáo tình hình giải quyết thủ tục hành chính</p>
+        </div>
+        <span class="zone-total">11 tiện ích</span>
+      </div>
+      <div class="grid" id="grid-zone-5" data-max="10">
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Liên kết mẫu — chưa có hệ thống thật">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-analytics"></use></svg></span>
+          <span class="label">Báo cáo Thái Nguyên</span>
+          <span class="flag">liên kết mẫu</span>
+        </a>
+        <a class="card" href="https://dangkyhkd.dkkd.gov.vn" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Hộ kinh doanh">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-briefcase-outline"></use></svg></span>
+          <span class="label">Thống kê hồ sơ Hộ kinh doanh</span>
+        </a>
+        <a class="card" href="https://quantrithanhtoan.ndc.gov.vn/" target="_blank" rel="noopener noreferrer" title="Quản trị thanh toán">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-cash-outline"></use></svg></span>
+          <span class="label">Quản trị thanh toán</span>
+        </a>
+        <a class="card" href="https://csdltthc.dichvucong.gov.vn/" target="_blank" rel="noopener noreferrer" title="Cơ sở dữ liệu thủ tục hành chính">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-database-search"></use></svg></span>
+          <span class="label">CSDLTTHC</span>
+        </a>
+        <a class="card card--placeholder" href="#" aria-disabled="true" title="Trang đang xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-file-search-outline"></use></svg></span>
+          <span class="label">Danh mục Quyết định TTHC</span>
+          <span class="flag">chưa có trang</span>
+        </a>
+        <a class="card" href="https://baocaodichvu-dvcnnmt.mae.gov.vn/vi/" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Bộ Nông nghiệp và Môi trường">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-plant"></use></svg></span>
+          <span class="label">Thống kê hồ sơ Bộ NN&amp;MT</span>
+        </a>
+        <a class="card" href="https://baocao-tthc.moit.gov.vn/vi/" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Bộ Công Thương">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-factory"></use></svg></span>
+          <span class="label">Thống kê hồ sơ Bộ Công thương</span>
+        </a>
+        <a class="card" href="https://baocao-dvc.moha.gov.vn/" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Bộ Nội vụ">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-id-card"></use></svg></span>
+          <span class="label">Thống kê hồ sơ Bộ Nội vụ</span>
+        </a>
+        <a class="card" href="https://baocao-motcua.moc.gov.vn/" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Bộ Xây dựng">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-crane"></use></svg></span>
+          <span class="label">Thống kê hồ sơ Bộ Xây dựng</span>
+        </a>
+        <a class="card" href="https://baocaodvc.moet.gov.vn/" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Bộ Giáo dục và Đào tạo">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-school"></use></svg></span>
+          <span class="label">Thống kê hồ sơ Bộ GD&amp;ĐT</span>
+        </a>
+        <a class="card" href="https://baocao-dvc.moh.gov.vn/" target="_blank" rel="noopener noreferrer" title="Thống kê hồ sơ Bộ Y tế">
+          <span class="plate" aria-hidden="true"><svg class="icon"><use href="#ic-tabler-stethoscope-outline"></use></svg></span>
+          <span class="label">Thống kê hồ sơ Bộ Y tế</span>
+        </a>
+      </div>
+      <div class="zone-more">
+        <button class="btn-more" type="button" aria-expanded="false" aria-controls="grid-zone-5">
+          <span class="btn-more-text">Xem tất cả 11 mục</span>
+          <svg class="icon chev" aria-hidden="true"><use href="#ic-tabler-chevron-down-outline"></use></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Trạng thái rỗng: chỉ hiện khi đang tìm và 0 kết quả -->
+    <div class="empty" id="empty" role="status">
+      <span class="empty-mark">
+        <svg class="icon" aria-hidden="true"><use href="#ic-tabler-help-outline"></use></svg>
+      </span>
+      <p class="empty-title">Không tìm thấy kết quả cho “<span class="empty-q" id="empty-q"></span>”</p>
+      <p class="empty-text">Thử từ khoá ngắn hơn hoặc gõ không dấu — “mot cua bo y te” vẫn khớp với “Một cửa Bộ Y tế”. Hoặc chọn nhanh một gợi ý bên dưới.</p>
+      <div class="empty-actions">
+        <button class="chip" type="button" data-fill="một cửa">Một cửa</button>
+        <button class="chip" type="button" data-fill="báo cáo">Báo cáo</button>
+        <button class="chip" type="button" data-fill="thủ tục hành chính">Thủ tục hành chính</button>
+        <button class="btn-primary" type="button" id="empty-reset">Xoá tìm kiếm</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand-col">
+          <div class="foot-brand">
+            <span class="seal" aria-hidden="true"><svg class="icon"><use href="#ic-mark"></use></svg></span>
+            <div>
+              <p class="foot-name">Trung tâm Phục vụ Hành chính công xã Vô Tranh</p>
+              <p class="foot-sub">Tỉnh Thái Nguyên · Cổng tiện ích số cho công dân và cán bộ</p>
+            </div>
+          </div>
+          <!-- [PLACEHOLDER] Dòng trụ sở duy nhất của trang — số nhà/xóm chưa có dữ liệu thật -->
+          <p class="foot-addr">
+            <svg class="icon" aria-hidden="true"><use href="#ic-tabler-map-pin-outline"></use></svg>
+            <span><strong>Trụ sở:</strong> <span class="ph">⬜ số nhà / xóm</span> — xã Vô Tranh, tỉnh Thái Nguyên.</span>
+          </p>
+          <p class="foot-note">Bản demo giao diện. Hotline, địa chỉ, email và các liên kết nội bộ là dữ liệu mẫu, không dùng để liên hệ thật.</p>
+        </div>
+        <div>
+          <p class="foot-title">Liên hệ</p>
+          <ul class="foot-list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#ic-tabler-phone-outline"></use></svg>
+              Hotline <span class="hotline-sample">0208 xxx xxx</span> <span class="badge-sample">dữ liệu mẫu</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#ic-tabler-mail-outline"></use></svg>
+              ubnd@votranh.example <span class="badge-sample">dữ liệu mẫu</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#ic-tabler-clock-outline"></use></svg>
+              7:30 – 17:00, thứ Hai đến thứ Sáu
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-title">Tiện ích liên quan</p>
+          <ul class="foot-list">
+            <li><a href="https://dichvucong.gov.vn" target="_blank" rel="noopener noreferrer">Cổng Dịch vụ công Quốc gia</a></li>
+            <li><a href="https://vbpl.vn/" target="_blank" rel="noopener noreferrer">Văn bản Pháp luật</a></li>
+            <li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener noreferrer">Văn bản Chính phủ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 — Hệ thống thử nghiệm phục vụ cán bộ và công dân trên địa bàn xã Vô Tranh – tỉnh Thái Nguyên.</span>
+        <span>Góp ý giao diện: ubnd@votranh.example</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Nút nổi: trợ lý ảo (tĩnh) + về đầu trang ===== -->
+  <button class="fab-chat" id="assistant-open" type="button" aria-expanded="false" aria-controls="assistant">
+    <svg class="icon" aria-hidden="true"><use href="#ic-bot"></use></svg>
+    <span class="fab-label">Trợ lý ảo Vô Tranh</span>
+  </button>
+
+  <button class="backtop" id="backtop" type="button" aria-label="Về đầu trang">
+    <svg class="icon" aria-hidden="true"><use href="#ic-tabler-arrow-up-outline"></use></svg>
+  </button>
+
+  <!-- Panel trợ lý ảo: KHÔNG nhúng widget của đơn vị cũ, KHÔNG gọi mạng -->
+  <div class="assistant" id="assistant" role="dialog" aria-labelledby="assistant-title" hidden>
+    <div class="assistant-head">
+      <p class="assistant-title" id="assistant-title">Trợ lý ảo Vô Tranh</p>
+      <button class="assistant-close" id="assistant-close" type="button" aria-label="Đóng trợ lý ảo">
+        <svg class="icon" aria-hidden="true"><use href="#ic-tabler-x-outline"></use></svg>
+      </button>
+    </div>
+    <p class="assistant-body">Đang xây dựng — trợ lý ảo chưa hoạt động. Bạn chưa thể gửi câu hỏi ở đây; trong lúc chờ, hãy dùng ô tìm kiếm phía trên hoặc liên hệ quầy Một cửa.</p>
+    <span class="assistant-tag">
+      <svg class="icon" aria-hidden="true"><use href="#ic-tabler-lock-outline"></use></svg>
+      Không gửi dữ liệu đi đâu
+    </span>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

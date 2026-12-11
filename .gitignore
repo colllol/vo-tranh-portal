@@ -1,0 +1,9 @@
+# Dữ liệu thiết kế / tooling nội bộ (không cần cho bản chạy public)
+design/
+page-settings.json
+icons.svg
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+desktop.ini
